@@ -7,6 +7,7 @@
   "lane": "04-spec-to-code",
   "status": "watching",
   "urls": [
+    "https://github.com/grabow/spec-growth-engine/tree/v1-paper",
     "https://github.com/grabow/spec-growth-engine",
     "https://arxiv.org/abs/2610.11725",
     "https://arxiv.org/abs/2606.27045"
@@ -30,3 +31,9 @@ Two layers kept apart:
 **Revvel hit:** borrow layer 1 only. The "status is earned from recorded test evidence, voided by the next change" rule and the import-graph drift check are exactly what a `spec-approved` -> `wr:code` handoff needs to refuse "done" claims that the code does not back. It overlaps **cadence** (settle gate on ACs) and **attested** (signed test receipts); this one adds the structural drift check against declared dependencies. Do not adopt layer 2: it is a second agent pipeline, which revvel-standards must not grow.
 
 **Honesty:** CAN-PARTIAL, watching. Verified 2026-10-21 (America/Denver): repo API (Apache-2.0, not fork/archived), README read raw (`gate`, `install-hook`, `check` commands, layer split), arXiv 2610.11725 abs + HTML (200, code link matches). Not run on the box. Two weeks old, one author, 2★, no releases; Python-only engine, and revvel-standards would need its own `SPEC.md` graph before the gate means anything.
+
+**Update 2026-11-26 -- `v1-paper` tag + harness-plugin rewrite (0.2.0 manifests).** Annotated tag **v1-paper** (2026-11-20 04:33 MST, on commit 242e0d1) marks the state the two arXiv papers describe. Commits e60a993 (2026-11-20 06:27 MST) and 541b417 (08:35 MST): the engine now calls no model and holds no key; a run starts in the agent harness (intent author = the harness agent; planner, coder, reviewer are fresh subagents briefed by the engine), and the engine keeps every check, record and round rule. Installs as a Claude Code plugin (`claude plugin install sge --marketplace grabow/spec-growth-engine`); manifests at version 0.2.0. A seventh skill `/sge:delegate` turns unsupervised delegation on/off and **the agent cannot invoke it** (only the user can). Still no GitHub release.
+
+**Revvel hit (2026-11-26):** the user-only delegation switch is the same shape as spec-approved: an agent cannot grant itself the go-ahead. Borrow that rule and layer 1 (model-free drift floor) only; the plugin itself is still a second agent loop and stays out of revvel-standards. Pin `v1-paper` if the paper-state engine is ever trialled.
+
+**Honesty (2026-11-26):** CAN-PARTIAL, watching. Verified 2026-11-26 (America/Denver): repo API (pushed 2026-11-20, Apache-2.0), tags + annotated-tag API, commits API (two commit messages read). Not run.
