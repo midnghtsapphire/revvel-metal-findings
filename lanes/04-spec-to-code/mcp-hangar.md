@@ -7,6 +7,10 @@
   "lane": "04-spec-to-code",
   "status": "watching",
   "urls": [
+    "https://github.com/mcp-hangar/mcp-hangar/releases/tag/v2.40.0",
+    "https://github.com/mcp-hangar/mcp-hangar/releases/tag/v2.40.1",
+    "https://pypi.org/project/mcp-hangar/2.40.2/",
+    "https://github.com/mcp-hangar/mcp-hangar/releases/tag/v2.40.2",
     "https://github.com/mcp-hangar/mcp-hangar/releases/tag/v2.36.3",
     "https://pypi.org/project/mcp-hangar/2.36.3/",
     "https://github.com/mcp-hangar/mcp-hangar/releases/tag/v2.36.2",
@@ -157,3 +161,13 @@
 **Revvel hit (2026-11-19):** if the coder's MCP approvals run through Hangar, move the pin **==2.36.6 -> ==2.39.2** (never trust an `approved` exit 0 on <= 2.39.0 when batches can cancel). Minor-version jumps add HTTP behaviour; re-run the digest-pin check (`pin --check`) after the bump. Never below 2.34.2.
 
 **Honesty (2026-11-19):** CAN-PARTIAL. Verified 2026-11-19 (America/Denver): PyPI JSON upload times, GitHub releases API bodies v2.36.7-v2.39.2. Not run.
+
+**Update 2026-11-26 -- 2.40.0 / 2.40.1 / 2.40.2.** GitHub releases 2026-11-21 15:49 MST (2.40.0), 2026-11-22 15:46 MST (2.40.1), 2026-11-23 06:08 MST (2.40.2); PyPI latest **2.40.2**.
+
+- **2.40.0 (approval fixes):** a **stdio** client that gave up on a held call (own timeout or `notifications/cancelled`) left the approval `pending`, and a later `mcp-hangar approvals approve` exited 0 and ran a call the client had been told failed; now the record moves to `cancelled`, every resolver is refused (REST 409) and the call never runs (#2290). Same fix for **streamable HTTP** cancels, for an authenticated principal only (#2297). A server deleted over REST or unloaded no longer hands its tool-access policy to the next server created under the same id (#2303). Clearing a policy via `DELETE /api/auth/policies/...` takes effect at once on all replicas (#2292). Group re-creation no longer inherits old REST members (#2294).
+- **2.40.1:** SSE framing under CRLF/LF/CR (Python MCP SDK upstreams never delivered GET-stream messages before, #2328); `-32021` missing-capability errors surfaced (#2325); progress relay (#2326).
+- **2.40.2:** `resources/read` of an unknown URI answers `-32602` with `data.uri` (SEP-2164, #2316).
+
+**Revvel action (2026-11-26):** move the approvals pin to **==2.40.2** (2.40.0 closes the cancelled-then-approved hole on stdio and HTTP, the same approved-call = dispatched-call rule). Never below 2.34.2.
+
+**Honesty (2026-11-26):** CAN-PARTIAL. Verified 2026-11-26 (America/Denver): GitHub releases API (three bodies read), PyPI JSON upload times. Not run.
