@@ -7,6 +7,9 @@
   "lane": "00-near-metal",
   "status": "active",
   "urls": [
+    "https://github.com/bytecodealliance/wasmtime/releases/tag/v50.0.3",
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f2pq-268w-886c",
+    "https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.0",
     "https://github.com/bytecodealliance/wasmtime",
     "https://component-model.bytecodealliance.org/",
     "https://docs.wasmtime.dev/examples-pulley.html",
@@ -63,3 +66,11 @@ Extism is the easier PDK path (Go/JS/C). Several 2026 migrations (e.g. unicity-a
 **Revvel hit (2026-11-19):** any wassette/ACT trial pins Wasmtime >= 50.0.2. ACT (crates.io `act-cli` still 0.14.6) and wassette (v0.8.1, 2026-10-19) have not shipped on the new floor; wassette trial stays on hold.
 
 **Honesty (2026-11-19):** Verified 2026-11-19 (America/Denver) via GitHub releases API (four tags + v50.0.2 body) and the repo security-advisories API (eight GHSA ids, severity, publish time). Not run on the box.
+
+**Wasmtime 51.0.0 GA + Windows sandbox escape (2026-11-26):** **v51.0.0** published 2026-11-20 09:26 MST (crates.io 09:23 MST; max stable now 51.0.0). Before it, **v50.0.3 / v49.0.7 / v48.0.10 / v36.0.22** (2026-11-19) fix **GHSA-f2pq-268w-886c (high)**: on **Windows**, a guest path like `./C:foo` was a normal component to one layer and a drive-relative path to the next, a full WASI filesystem sandbox escape for any guest given a directory (read, and with write access create/overwrite/delete anywhere the host can reach). Affected `wasmtime-wasi` < 36.0.22, 37-48.0.9, 49.0.0-49.0.6, 50.0.0-50.0.2. v36.0.23 only fixes release CI. 51.0.0 is outside the affected ranges and its Fixed list carries the 2026-11-16 advisories (GHSA-5m8g-xhq4-4h93, GHSA-43j2-gcp4-m22g, ...). 51.0.0 notes of interest: active fibers per store now limited by default; WASI buffer sizes configurable; unknown imports can be filled with default-returning functions; `{Memory,Table}Type::new` and `Direct{Source,Destination}::remaining` now return `Result` (embedder API change).
+
+**New floor: >= 51.0.0, or >= 50.0.3 / 49.0.7 / 48.0.10 / 36.0.22.** Linux-only hosts are not affected by GHSA-f2pq, but any Windows dev box running a trial is. Trial target unchanged (`wasm32-wasip2`).
+
+**Revvel hit (2026-11-26):** wassette (still v0.8.1) and ACT (`act-cli` still 0.14.6) have not shipped on the new floor; wassette trial stays on hold.
+
+**Honesty (2026-11-26):** Verified 2026-11-26 (America/Denver) via GitHub releases API (v51.0.0, v50.0.3, v36.0.23 bodies), repo security-advisories API (GHSA-f2pq-268w-886c: severity, ranges, description) and crates.io API. Not run on the box.

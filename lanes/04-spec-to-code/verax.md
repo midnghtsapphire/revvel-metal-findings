@@ -7,6 +7,7 @@
   "lane": "04-spec-to-code",
   "status": "active",
   "urls": [
+    "https://github.com/verax-ai/verax/releases/tag/v0.9.0",
     "https://github.com/verax-ai/verax/releases/tag/v0.8.2",
     "https://github.com/verax-ai/verax",
     "https://www.npmjs.com/package/@verax-ai/body",
@@ -57,3 +58,9 @@
 **Revvel action (2026-11-05):** pin **==0.8.2** for any trial. Any script checking verify output must read `--json` or the exit code, not an exact `VERIFIED` last line. If `verax witness --help` was ever run on <=0.8.1, stop that process and delete the `--help` directory (it holds a key). 0.8.0 / 0.7.0 advice still applies.
 
 **Honesty (2026-11-05):** CAN-PARTIAL. Verified 2026-11-05 (America/Denver): GitHub releases API body v0.8.2; `npm view @verax-ai/body version` = 0.8.2. Not run.
+
+**Update 2026-11-26 -- 0.9.0** (GitHub release 2026-11-20 11:33 MST; npm `@verax-ai/body` 0.9.0, 11:30 MST; repo still Apache-2.0). Adds an offline period report (`verax report <stateDir> --from --to`, counts only what `verax verify` attested; prints a SHA-256 digest of the report), checkpoint registration as RFC 9943 Signed Statements over SCRAPI, a hosted anchoring client (token from a file only), RS256 agent tokens (RSA < 2048, HS256-with-RSA-key, PS256 and `alg: none` refused), 401 instead of 400 for a non-URL audience, pipe output flush fix, Alpine image. **Before upgrading:** `@cedulon/*` 0.16.0 refuses non-deterministic CBOR at new operator enrolment; a state dir anchored over SCRAPI writes v2 anchor rows that **0.8.2 cannot read** (no downgrade). SECURITY.md now says Business-tier-and-above customers get security patch releases for 12 months per release.
+
+**Revvel action (2026-11-26):** no security fix forces a move; keep **==0.8.2** for trials. ==0.9.0 only if the offline period report is wanted, and then do not use SCRAPI anchoring unless staying on 0.9.x.
+
+**Honesty (2026-11-26):** CAN-PARTIAL. Verified 2026-11-26 (America/Denver): GitHub releases API body v0.9.0, repo API (license, pushed), npm registry JSON. Not run.

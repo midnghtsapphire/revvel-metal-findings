@@ -7,6 +7,7 @@
   "lane": "02-formal-replay",
   "status": "active",
   "urls": [
+    "https://github.com/github/gh-actions-lock/releases/tag/v0.5.1",
     "https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies",
     "https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/",
     "https://github.com/github/gh-actions-lock/releases/tag/v0.4.0",
@@ -83,3 +84,9 @@ v0.2.0 (2026-10-12 13:31 MDT): lockfile schema `v0.0.3`, stricter `--verify`, `-
 **Revvel action (2026-11-19):** if Audrey says yes, install `--pin v0.5.0` and run `--verify --fail-on-warning` in the existing workflows so warnings can't pass silently. #300 may reject a previously accepted full-SHA lock; regenerate the lockfile once on adoption. Still needs her OK.
 
 **Honesty (2026-11-19):** CAN-PARTIAL. Verified 2026-11-19 (America/Denver): releases API (tag list + v0.5.0 body). Not trialled.
+
+**Update 2026-11-26 -- v0.5.1** (GitHub release 2026-11-19 15:15 MST). Runs from `.github/workflows` by moving to the repo root (#291); rewrites a full-SHA `uses` that a composite also declares on the first run (#312). No flag or lockfile-format change listed.
+
+**Revvel action (2026-11-26):** if Audrey says yes, install `--pin v0.5.1` (v0.5.0 advice on `--fail-on-warning` and one-time lockfile regeneration still applies). Still needs her OK.
+
+**Honesty (2026-11-26):** CAN-PARTIAL. Verified 2026-11-26 (America/Denver): releases API (tag list + v0.5.1 body). Not trialled.

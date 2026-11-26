@@ -7,6 +7,8 @@
   "lane": "02-formal-replay",
   "status": "watching",
   "urls": [
+    "https://github.com/probityai/agent-evidence-vectors/releases/tag/v0.38.0",
+    "https://github.com/probityai/agent-evidence-vectors/releases/tag/v0.39.0",
     "https://pypi.org/project/agent-evidence-vectors/0.35.0/",
     "https://github.com/probityai/agent-evidence-vectors/tree/v0.35.0",
     "https://pypi.org/project/agent-evidence-vectors/0.34.2/",
@@ -150,3 +152,9 @@ Related, same repo: tag **`jcs-admit-npm-v0.1.0`** (2026-10-29 20:09 MDT) for `c
 **Revvel hit (2026-11-19):** nothing forces a move. Keep existing pins (never ==0.29.1); ==0.35.0 stays the containment-journal pin. Use ==0.37.1 (not 0.37.0, whose field-readiness paths were fixed in 0.37.1) only if a new corpus is needed.
 
 **Honesty (2026-11-19):** CAN-PARTIAL. Verified 2026-11-19 (America/Denver): PyPI JSON upload times, releases API (PR titles only). Corpora not run.
+
+**Update 2026-11-26 -- 0.38.0 / 0.39.0:** PyPI 0.38.0 (2026-11-21 23:21 MST), 0.39.0 (2026-11-25 04:52 MST). 0.38.0: 556 cases added, 210 changed, 16 new corpora (76 -> 92 manifests), audit-record corpus contract changed; **approval-binding/v1: 10 added, 37 changed**; new lifecycle-binding, capability-requirement, budget-lineage corpora; execution-billing-finality digests regenerated (anyone pinning that corpus digest must re-pin). 0.39.0: 902 added, 60 changed, 1 removed (dispatch-fence/v1), 5 contracts changed (92 -> 110 manifests); new decision-record, delegation-chain, revocation-list, status-receipt-binding corpora.
+
+**Revvel hit (2026-11-26):** if the deliver:* gate tests use approval-binding, re-run them against ==0.38.0 before moving (37 changed cases); otherwise keep existing pins (never ==0.29.1). 0.39.0 removes one dispatch-fence/v1 case; check which before moving any dispatch-fence pin.
+
+**Honesty (2026-11-26):** CAN-PARTIAL. Verified 2026-11-26 (America/Denver): PyPI JSON upload times; GitHub releases API bodies (summary tables). Corpora not run or diffed.
