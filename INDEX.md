@@ -1,6 +1,6 @@
 # INDEX
 
-Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-11-26`.
+Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-11-27`.
 
 | rank | id | lane | status | why |
 | ---: | --- | --- | --- | --- |
@@ -130,5 +130,7 @@ Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-11-26`.
 | 123 | exact-on-paper | 01-deterministic-ai | watching | vLLM 0.33.0: under VLLM_BATCH_INVARIANT=1 seven 'exact' serving features (spec decode too) reproduce reference text on every request; FP8 KV cache still flips 3.91% (arXiv 2611.29663). |
 | 124 | splitbench | 05-trials-papers | watching | Run the coder's tests in one place, judge them in another that holds the answers; 180/202 tasks port, 98.7% agreement, 75% of worst-case forgery attempts blocked (arXiv 2611.27860). |
 | 125 | consumer-time-validity | 05-trials-papers | watching | A recorded approval or recovered KV state must be re-validated at use: stale deferred grant overwrote a newer revision; LMCache fault produced a wrong-tenant tool call 10/10 (arXiv 2611.29004). |
-| 126 | linebreak-gate | 04-spec-to-code | dropped | DROPPED 2026-10-12: repo 404, all PyPI releases yanked, now licensed product. Use spec-guard. |
-| 127 | dispinv | 01-deterministic-ai | dropped | DROPPED 2026-11-02: repo C-C-Hao/dispinv 404 (page + API), PyPI 404; pattern kept under bi-acceptance-gates / vllm-batch-invariance. |
+| 126 | argus-recovery | 05-trials-papers | watching | When a tool/Skill fails and the agent replans, it can skip the original scan/authorize step; ARGUS keeps protection evidence bound to the resource and blocked all protection loss in 864 runs (arXiv 2611.33605, no code). |
+| 127 | delta-residue-attribution | 05-trials-papers | watching | Revert each hunk of an agent patch and rerun tests: ~11% of agent code units unneeded, 89% of those change behavior; deterministic post-coder review pass (arXiv 2611.34875, no code). |
+| 128 | linebreak-gate | 04-spec-to-code | dropped | DROPPED 2026-10-12: repo 404, all PyPI releases yanked, now licensed product. Use spec-guard. |
+| 129 | dispinv | 01-deterministic-ai | dropped | DROPPED 2026-11-02: repo C-C-Hao/dispinv 404 (page + API), PyPI 404; pattern kept under bi-acceptance-gates / vllm-batch-invariance. |
