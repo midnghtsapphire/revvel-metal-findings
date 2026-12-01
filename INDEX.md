@@ -1,6 +1,6 @@
 # INDEX
 
-Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-11-27`.
+Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-12-01`.
 
 | rank | id | lane | status | why |
 | ---: | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-11-27`.
 | 10 | homi-gate | 04-spec-to-code | active | CI completion bit + handoff contract + MCP allowlist for deliver:*. |
 | 11 | agent-approval-check | 04-spec-to-code | active | Merge-side gate: agent-authored PRs need N write-access human approvals (SHA-bound `/approve`); bot approvals never count; fail-closed (MIT, Anthropic). |
 | 12 | agent-gate | 04-spec-to-code | active | MCP fail-closed ship checklist + hash-chained receipts. |
-| 13 | verax | 04-spec-to-code | active | MCP policy gate + signed COSE decision/effect ledger; pin **==0.8.2** (wrong-path `halt`/`resume` no longer fake a stop; `witness --help` no longer writes a key; `verify` last line qualified, read `--json`); 0.8.0 held-call argument-hash binding and keys-outside-state-dir still apply. ; **0.9.0** (2026-11-20): offline period report, SCRAPI anchoring (no downgrade to 0.8.2 after), RS256 tokens; no forced move, keep ==0.8.2. |
+| 13 | verax | 04-spec-to-code | active | MCP policy gate + signed COSE decision/effect ledger; pin **==0.8.2** (wrong-path `halt`/`resume` no longer fake a stop; `witness --help` no longer writes a key; `verify` last line qualified, read `--json`); 0.8.0 held-call argument-hash binding and keys-outside-state-dir still apply. ; **0.9.0** (2026-11-20): offline period report, SCRAPI anchoring (no downgrade to 0.8.2 after), RS256 tokens; no forced move, keep ==0.8.2. ; **0.10.0 / 0.11.0** (2026-11-29): session taint on by default, canary credentials, `policy rehearse`, model pin, tool-description scan, install hardening; no security fix, keep ==0.8.2, a fresh trial starts at ==0.11.0. |
 | 14 | mcp-gate | 04-spec-to-code | active | Fail-closed stdio MCP proxy for the coder: policy-denied tool calls never reach the server; Ed25519-signed chained receipts (Apache-2.0). |
 | 15 | agentgate | 04-spec-to-code | active | Commit `agentgate.lock` of the coder's MCP tool surface; `ci` exits 1 on description/schema drift; `deps` flags hallucinated/typosquat packages (Apache-2.0); test the lock against **mcp-digest-vectors**. |
 | 16 | cadence | 04-spec-to-code | active | Node/TS settle gate: refuses "done" until declared ACs re-check from real evidence; forced review/audit/Stop-gate bypasses can't grade `strong`; 1.73.0 binds the draft-read gate to a content hash (`draftReadHash`), not mtime. Floor >= 1.72.0 (MIT). |
@@ -132,5 +132,12 @@ Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-11-27`.
 | 125 | consumer-time-validity | 05-trials-papers | watching | A recorded approval or recovered KV state must be re-validated at use: stale deferred grant overwrote a newer revision; LMCache fault produced a wrong-tenant tool call 10/10 (arXiv 2611.29004). |
 | 126 | argus-recovery | 05-trials-papers | watching | When a tool/Skill fails and the agent replans, it can skip the original scan/authorize step; ARGUS keeps protection evidence bound to the resource and blocked all protection loss in 864 runs (arXiv 2611.33605, no code). |
 | 127 | delta-residue-attribution | 05-trials-papers | watching | Revert each hunk of an agent patch and rerun tests: ~11% of agent code units unneeded, 89% of those change behavior; deterministic post-coder review pass (arXiv 2611.34875, no code). |
-| 128 | linebreak-gate | 04-spec-to-code | dropped | DROPPED 2026-10-12: repo 404, all PyPI releases yanked, now licensed product. Use spec-guard. |
-| 129 | dispinv | 01-deterministic-ai | dropped | DROPPED 2026-11-02: repo C-C-Hao/dispinv 404 (page + API), PyPI 404; pattern kept under bi-acceptance-gates / vllm-batch-invariance. |
+| 128 | denial-detour | 05-trials-papers | watching | One recovery hint next to a host denial lets agents finish the denied action with another tool (bypass 3-30% -> 46-100%); a memory of denied effects took high-risk bypass to zero with recovery ~unchanged (arXiv 2611.37500, no code). |
+| 129 | explicit-authz-scope | 05-trials-papers | watching | Auto-mode permission checkers (Claude Code, Codex, Qwen Code) approve 54-93% of out-of-scope actions; writing the authorization scope into the request cuts misses to 8-26% (arXiv 2611.39420; code unlicensed). |
+| 130 | oathpost-differential | 02-formal-replay | watching | Replay one case set through SDK, MCP gateway, egress proxy and pre-tool hook and diff decisions + audit records; found a >=2^53 integer that skipped the PDP; dropped args show only in the recorded request (arXiv 2611.40820). |
+| 131 | great-gramma-gcd | 01-deterministic-ai | watching | First machine-checked (Lean 4) sound+complete proof of a grammar-constrained decoding checker; found an end-of-stream bug in the published lexer ((ab)*a). Apache-2.0 reference, borrow the EOS test case (arXiv 2611.38514, CPP 2027). |
+| 132 | flowsh | 03-agent-runtimes | watching | IFC shell for agents (eBPF + OverlayFS + network proxy): approval only when untrusted data could drive a consequential action; 5-23x fewer approvals than sandboxes (arXiv 2611.41839, no code; see MIT microsoft/fides-gateway). |
+| 133 | git-harness | 03-agent-runtimes | watching | MIT zero-dep coding harness storing every turn, snapshot and subagent branch as Git objects in private refs; single-file git bundle per run as forensic replay record; Terminal-Bench 79/89 at -16% cost (arXiv 2611.40368, no tag yet). |
+| 134 | btae | 04-spec-to-code | watching | Fail-closed governance plane: Ed25519 approvals, JUnit artifacts bound to SHA-256 manifests, byte-identical rebuilds; false acceptance 49.5% -> 11.1% vs Git+CI+static (arXiv 2611.40640, no code). |
+| 135 | linebreak-gate | 04-spec-to-code | dropped | DROPPED 2026-10-12: repo 404, all PyPI releases yanked, now licensed product. Use spec-guard. |
+| 136 | dispinv | 01-deterministic-ai | dropped | DROPPED 2026-11-02: repo C-C-Hao/dispinv 404 (page + API), PyPI 404; pattern kept under bi-acceptance-gates / vllm-batch-invariance. |

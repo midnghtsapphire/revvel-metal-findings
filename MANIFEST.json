@@ -1,8 +1,8 @@
 {
   "repo": "midnghtsapphire/revvel-metal-findings",
   "target": "midnghtsapphire/revvel-standards",
-  "updated": "2026-11-27",
-  "scrape": "2026-11-27",
+  "updated": "2026-12-01",
+  "scrape": "2026-12-01",
   "findings": [
     {
       "id": "issue-15507-closed-as-essay",
@@ -770,6 +770,48 @@
       "id": "delta-residue-attribution",
       "path": "lanes/05-trials-papers/delta-residue-attribution.md",
       "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "denial-detour",
+      "path": "lanes/05-trials-papers/denial-detour.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "explicit-authz-scope",
+      "path": "lanes/05-trials-papers/explicit-authz-scope.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "oathpost-differential",
+      "path": "lanes/02-formal-replay/oathpost-differential.md",
+      "lane": "02-formal-replay",
+      "status": "watching"
+    },
+    {
+      "id": "great-gramma-gcd",
+      "path": "lanes/01-deterministic-ai/great-gramma-gcd.md",
+      "lane": "01-deterministic-ai",
+      "status": "watching"
+    },
+    {
+      "id": "flowsh",
+      "path": "lanes/03-agent-runtimes/flowsh.md",
+      "lane": "03-agent-runtimes",
+      "status": "watching"
+    },
+    {
+      "id": "git-harness",
+      "path": "lanes/03-agent-runtimes/git-harness.md",
+      "lane": "03-agent-runtimes",
+      "status": "watching"
+    },
+    {
+      "id": "btae",
+      "path": "lanes/04-spec-to-code/btae.md",
+      "lane": "04-spec-to-code",
       "status": "watching"
     },
     {
