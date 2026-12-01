@@ -7,6 +7,8 @@
   "lane": "04-spec-to-code",
   "status": "active",
   "urls": [
+    "https://github.com/verax-ai/verax/releases/tag/v0.11.0",
+    "https://github.com/verax-ai/verax/releases/tag/v0.10.0",
     "https://github.com/verax-ai/verax/releases/tag/v0.9.0",
     "https://github.com/verax-ai/verax/releases/tag/v0.8.2",
     "https://github.com/verax-ai/verax",
@@ -24,7 +26,7 @@
   "revvel_hit": "wr:code / deliver:* -- MCP policy gate + signed COSE decision records + effect reconciliation before tool runs; operator approve for held calls. Pin >= 0.8.0: held calls are bound to the hash of the forwarded arguments (approve/retry/ledger/reconcile compare it; unbound rows refused; spend cap counts what was sent). 0.7.0 signed/hash-chained memory, 0.6.1 / 0.6.0 / 0.5.0 fixes still apply",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-10-02",
-  "updated": "2026-10-30"
+  "updated": "2026-12-01"
 }
 ```
 
@@ -64,3 +66,11 @@
 **Revvel action (2026-11-26):** no security fix forces a move; keep **==0.8.2** for trials. ==0.9.0 only if the offline period report is wanted, and then do not use SCRAPI anchoring unless staying on 0.9.x.
 
 **Honesty (2026-11-26):** CAN-PARTIAL. Verified 2026-11-26 (America/Denver): GitHub releases API body v0.9.0, repo API (license, pushed), npm registry JSON. Not run.
+
+**Update 2026-12-01 -- 0.10.0 and 0.11.0** (GitHub releases 2026-11-29 08:25 and 15:58 MST; npm `@verax-ai/body` 0.10.0 2026-11-28 16:07 MST, 0.11.0 2026-11-29 15:57 MST, npm `latest` = 0.11.0; repo still Apache-2.0). Neither release note calls itself a security fix.
+- **0.10.0:** canary credentials (`verax canary add` / `plant memory`; a tool call carrying the fake value, raw or encoded, is a signed deny `canary-exfiltration` and by default a halt); **session taint on by default** (after a `reads-untrusted` call, an `egress` call in the same session is held for an operator; unlabelled downstream tools count as both unless `unlabelledDownstream: "neither"` or `toolLabels`); `verax policy rehearse --policy <file>` re-evaluates recorded decisions under a proposed policy, writes nothing (exit 0 no change, 1 change, 2 error); an HTTP downstream with no credential is refused (`downstream-http-credential-required` / `-undecided`) unless marked `"unauthenticated": "acknowledged"`. A policy that does not mention the new keys keeps its hash.
+- **0.11.0:** **model pin** (`verax model pin` hashes the weights file, writes a content-addressed manifest; a changed or missing file refuses that brain and writes a signed `verax.model-incident.v1`); **tool description scan** on `downstream pin` / attach (fixed rules: phrases addressing the model, other tools' names, `.ssh`, `.env`, `id_rsa`, credentials, URLs, e-mails, >2048 bytes; default `record`, `"toolDescriptionFindings": "refuse"` blocks start); install hardening (elevated commands also refuse `LD_PRELOAD`, `LD_LIBRARY_PATH`, `DYLD_*`, `OPENSSL_*`, etc.; Linux install chowns the code tree to root; Windows checks parent `node_modules`). **Before upgrading:** installed services need `uninstall --keep-state` + `install --force` and get a new agent token; `agents[].model` on the roster is now read and a malformed one invalidates the roster; a new downstream pin of the same child has a different digest.
+
+**Revvel action (2026-12-01):** still no security fix forcing a move; keep **==0.8.2** for trials. If a fresh trial is started, start at **==0.11.0** (not 0.9.x/0.10.0): `policy rehearse` is the deterministic "would this policy change any past decision" check the deliver:* gate wants before a policy edit, and the tool-description scan + model pin cover the MCP tool-lock and model-SHA rules already in hits/. Expect session taint to hold read-then-send flows; label tools explicitly. Do not move an existing 0.8.2 state dir without reading the 0.9.0 SCRAPI no-downgrade note.
+
+**Honesty (2026-12-01):** CAN-PARTIAL. Verified 2026-12-01 (America/Denver): GitHub releases API bodies v0.10.0 and v0.11.0, release pages 200, repo API license, npm registry JSON (dist-tags, times). Not run.
