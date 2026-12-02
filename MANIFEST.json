@@ -1,8 +1,8 @@
 {
   "repo": "midnghtsapphire/revvel-metal-findings",
   "target": "midnghtsapphire/revvel-standards",
-  "updated": "2026-12-01",
-  "scrape": "2026-12-01",
+  "updated": "2026-12-02",
+  "scrape": "2026-12-02",
   "findings": [
     {
       "id": "issue-15507-closed-as-essay",
@@ -811,6 +811,36 @@
     {
       "id": "btae",
       "path": "lanes/04-spec-to-code/btae.md",
+      "lane": "04-spec-to-code",
+      "status": "watching"
+    },
+    {
+      "id": "issue-to-merge-prod",
+      "path": "lanes/05-trials-papers/issue-to-merge-prod.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "green-ci-swallowed",
+      "path": "lanes/05-trials-papers/green-ci-swallowed.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "approval-laundering",
+      "path": "lanes/05-trials-papers/approval-laundering.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "review-by-exception",
+      "path": "lanes/05-trials-papers/review-by-exception.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "graph-contract-code",
+      "path": "lanes/04-spec-to-code/graph-contract-code.md",
       "lane": "04-spec-to-code",
       "status": "watching"
     },
