@@ -7,6 +7,7 @@
   "lane": "04-spec-to-code",
   "status": "active",
   "urls": [
+    "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.77.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.76.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.75.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.74.0",
@@ -23,7 +24,7 @@
   "revvel_hit": "deliver:* — Node/TS settle gate: declared acceptance criteria are re-derived from real evidence (task state, test results, diffs) and `cadence settle run --auto` exits 1 instead of accepting the agent's self-report of done; same engine over CLI, Claude Code/Codex hooks, and `cadence mcp serve`",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-10-06",
-  "updated": "2026-12-02"
+  "updated": "2026-12-03"
 }
 ```
 
@@ -44,3 +45,7 @@
 **Update 2026-12-02:** three releases since 1.73.0 that earlier scrapes missed. **v1.74.0** (GitHub release 2026-11-12 11:25 MST; npm 11:28 MST): new `verification.fallback` config; set to `"refuse"` and a verifier seam that cannot reach its real provider (missing key, unset endpoint, host CLI that will not launch, timeout) fails instead of silently settling on a **mock** verdict; deep-verify / code-review / security-audit become gate refusals (`settle run` exits non-zero) and spec/plan review make `cadence spec approve` / `draft approve` exit 1. Default stays mock-with-notice and `cadence init` does not write the key. Also a Claude Code `PreCompact` hook record (needs `cadence doctor --fix --wire-host`; add `.cadence/local/` to `.gitignore`). **v1.75.0** (2026-11-17 09:48 MST): `--allow-failing-build` / `--force` over a failing `verification.testCommand` now writes an `error` `gateBypasses` entry (grade capped at `mixed`) plus a bounded, control-char-stripped output tail on stderr; before, such a bypass could still grade `strong`. Commands are shown by program only (`pnpm [arguments not shown]`), and the tail never enters SUMMARY or notifier events. **v1.76.0** (2026-11-22 10:15 MST; npm 10:26 MST): host-cli review agents spawned with isolation flags (`codex exec ... --ignore-user-config`, `claude -p ... --setting-sources project --strict-mcp-config`) and recorded on the gate entry (narrow claim: global AGENTS.md / CLAUDE.md and project hooks still reach the reviewer); output-tail redaction closes four credential shapes; new `settle run --dry-run` runs the real gates without settling or spending a convergence attempt.
 
 For revvel: if trialled at deliver:*, set `verification.fallback: "refuse"` so a missing verifier can never pass as done, and keep treating any `gateBypasses` entry as "not done" (now also covers failing-test bypasses). No security advisory in these notes. **Floor stays >= 1.72.0**; a fresh trial should start at **1.76.0**. Verified 2026-12-02 (America/Denver) via GitHub releases API bodies, release pages v1.74.0/v1.75.0/v1.76.0 (200) and npm registry JSON (latest 1.76.0).
+
+**Update 2026-12-03:** **v1.77.0** (GitHub release 2026-12-02 15:39 MST; npm `@thomas-powers-jr/cadence-core` 1.77.0 15:41 MST, published with provenance). Minor changes: (1) **boundary-scan bypasses are recorded** -- `--allow-boundary-scan-failure` or `--force` past an unsealed `boundary-scan` refusal now emits an error-severity `boundary-scan-bypassed` anomaly and a `gateBypasses` entry naming the files or the uncomputable merge-base, and such a settle **can no longer grade `strong`** (capped at `mixed`); (2) **bounded ACs** -- `cadence draft check` warns `UNBOUNDED_AC_THEN` when an AC's Then-text uses `any` / `every` / `each` / `same` / `unchanged` without named examples or a `Not covered:` line (warning only; `draft approve` still approves); (3) **skill-audit scoped to the slice** -- a required skill counts only if invoked at or after the active draft opened (behaviour change: re-invoke required skills after upgrading); (4) skill-audit names unobserved host hooks (`hooksObserved: false`, `cadence doctor` `host-hooks-liveness`). Patches: AC clause parsing skips the heading; boundary-scan names its diff base and refuses with a `git fetch --unshallow origin` hint in shallow clones; MCP tool results keep stderr notices as a second text item.
+
+For revvel: the bounded-AC rule is a cheap spec-approved lint (an AC that says "every" or "unchanged" without examples is not checkable), and the boundary-scan change is the same "a bypass is never done" rule the gate already follows. Note the shallow-clone refusal if trialled on `actions/checkout` defaults (fetch-depth 1). No security advisory. **Floor stays >= 1.72.0**; a fresh trial starts at **1.77.0**. Verified 2026-12-03 (America/Denver) via GitHub releases API (latest v1.77.0) and body, release page v1.77.0 (200), npm registry JSON (latest 1.77.0).
