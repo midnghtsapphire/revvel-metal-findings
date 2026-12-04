@@ -9,6 +9,7 @@
   "urls": [
     "https://github.com/probityai/agent-evidence-vectors/releases/tag/v0.38.0",
     "https://github.com/probityai/agent-evidence-vectors/releases/tag/v0.39.0",
+    "https://github.com/probityai/agent-evidence-vectors/releases/tag/v0.40.0",
     "https://pypi.org/project/agent-evidence-vectors/0.35.0/",
     "https://github.com/probityai/agent-evidence-vectors/tree/v0.35.0",
     "https://pypi.org/project/agent-evidence-vectors/0.34.2/",
@@ -158,3 +159,9 @@ Related, same repo: tag **`jcs-admit-npm-v0.1.0`** (2026-10-29 20:09 MDT) for `c
 **Revvel hit (2026-11-26):** if the deliver:* gate tests use approval-binding, re-run them against ==0.38.0 before moving (37 changed cases); otherwise keep existing pins (never ==0.29.1). 0.39.0 removes one dispatch-fence/v1 case; check which before moving any dispatch-fence pin.
 
 **Honesty (2026-11-26):** CAN-PARTIAL. Verified 2026-11-26 (America/Denver): PyPI JSON upload times; GitHub releases API bodies (summary tables). Corpora not run or diffed.
+
+**Update 2026-12-04 -- 0.40.0.** PyPI 0.40.0 (2026-12-04 07:55 MST); GitHub release v0.40.0 (07:56 MST). Small: 110 -> 110 manifests, **9 added, 18 changed, 0 removed**, 1 contract changed (`agent-audit-record-conformance`: 3 added, 3 changed). `evidence-state/v1`: 3 added (threshold cases), 1 changed. `agent-did-identity-binding/v1`: 3 added, 14 changed (refuses an unobserved DID history, #749). Harness fix: a run no longer replaces a committed record (#748). Release notes say `FR2` and `PS1b` are judged again as v0.38.0 declared them. No new repo security advisory (newest still GHSA-366g-w55c-xj4f, 2026-10-08). **approval-binding/v1 and dispatch-fence/v1 untouched.**
+
+**Revvel hit (2026-12-04):** nothing forces a move; keep existing pins (never ==0.29.1; ==0.35.0 containment-journal; ==0.38.0 only after re-running approval-binding cases). If the deliver:* gate uses the audit-record conformance corpus, its contract changed in 0.40.0: re-run before moving.
+
+**Honesty (2026-12-04):** CAN-PARTIAL. Verified 2026-12-04 (America/Denver): PyPI JSON upload time; GitHub releases API body (summary table and PR titles); repo security-advisories API. Corpora not run or diffed.

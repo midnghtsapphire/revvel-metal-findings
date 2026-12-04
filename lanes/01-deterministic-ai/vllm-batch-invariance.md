@@ -20,6 +20,8 @@
     "https://github.com/vllm-project/vllm/releases/tag/v0.32.0",
     "https://arxiv.org/abs/2609.38981",
     "https://github.com/vllm-project/vllm/issues/59086",
+    "https://github.com/vllm-project/vllm/issues/58899",
+    "https://arxiv.org/abs/2612.01085",
     "https://github.com/vllm-project/vllm/pull/60479"
   ],
   "license": "Apache-2.0",
@@ -79,3 +81,9 @@ Field note: **bitexact-llm**'s README (commit `29e5cb56d9`, 2026-10-30 18:44 MDT
 **Revvel hit (2026-11-19):** self-hosted only: trial target moves `vllm==0.33.0 -> ==0.34.0`; a GPTQ-quantized coder no longer needs to wait, but still run infer-determinism and the vosti 4-axis check before trusting BI.
 
 **Honesty (2026-11-19):** CAN-PARTIAL. Verified 2026-11-19 (America/Denver): releases API tag list and v0.34.0 body (batch-invariance line). Not run.
+
+**Update 2026-12-04 -- batch-invariant mode is not restart-invariant (#58899; arXiv 2612.01085).** No new vLLM release (PyPI still 0.34.0). vLLM issue **#58899** (open since 2026-09-27 06:05 MDT): greedy output changes between server restarts even with `VLLM_BATCH_INVARIANT=1`, because the q/k-norm + RoPE combo kernel picks its reduction config by timing at startup. The preregistered study in **greedy-eval-noise** (arXiv 2612.01085) measured it: batch-invariant mode made RTX PRO 6000 / GB10 / RTX 5080 (one shared tuned-kernel table) byte-identical within and across devices, but GB300 outputs still depended on compile-cache state and matched no other GPU; dynamic batching at concurrency 96 flipped 4.7-6.1% of graded answers.
+
+**Revvel hit (2026-12-04):** self-hosted only, unchanged pin target `vllm==0.34.0`. A BI replay is valid only on the same GPU model, same compile-cache state and concurrency 1; record all three beside the model SHA in the replay record, and keep the vosti 4-axis check. See greedy-eval-noise.
+
+**Honesty (2026-12-04):** CAN-PARTIAL. Verified 2026-12-04 (America/Denver): issues API for #58899 (open, title read); PyPI JSON (vllm 0.34.0 latest); arXiv 2612.01085 abs + HTML. Not run (no GPU).
