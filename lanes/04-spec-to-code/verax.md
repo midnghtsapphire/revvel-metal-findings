@@ -26,7 +26,7 @@
   "revvel_hit": "wr:code / deliver:* -- MCP policy gate + signed COSE decision records + effect reconciliation before tool runs; operator approve for held calls. Pin >= 0.8.0: held calls are bound to the hash of the forwarded arguments (approve/retry/ledger/reconcile compare it; unbound rows refused; spend cap counts what was sent). 0.7.0 signed/hash-chained memory, 0.6.1 / 0.6.0 / 0.5.0 fixes still apply",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-10-02",
-  "updated": "2026-12-01"
+  "updated": "2026-12-10"
 }
 ```
 
@@ -74,3 +74,10 @@
 **Revvel action (2026-12-01):** still no security fix forcing a move; keep **==0.8.2** for trials. If a fresh trial is started, start at **==0.11.0** (not 0.9.x/0.10.0): `policy rehearse` is the deterministic "would this policy change any past decision" check the deliver:* gate wants before a policy edit, and the tool-description scan + model pin cover the MCP tool-lock and model-SHA rules already in hits/. Expect session taint to hold read-then-send flows; label tools explicitly. Do not move an existing 0.8.2 state dir without reading the 0.9.0 SCRAPI no-downgrade note.
 
 **Honesty (2026-12-01):** CAN-PARTIAL. Verified 2026-12-01 (America/Denver): GitHub releases API bodies v0.10.0 and v0.11.0, release pages 200, repo API license, npm registry JSON (dist-tags, times). Not run.
+
+
+**Update 2026-12-10 -- 0.12.0 / 0.13.0 / 0.13.1 (security).** **0.13.0** (2026-12-09) fixes three faults: an approved call could **run twice** under overlapping retries (GHSA-h9pw-wqcj-j3c3), an approved call could run again after a ledger index rebuild, and an approved spend could drop out of the daily cap; it also adds an amount condition to rules and a `policy-changed` refusal for a pending approval made under a different policy hash. **0.13.1** (same day) repairs a ledger index that 0.12.0 or earlier rebuilt and cuts a torn last index line after a crash. **0.12.0** (2026-12-06) adds `verax crypto` and moves cross-spawn past GHSA-ghv9-86vm-4v8m (critical) and ws past GHSA-37g9-w4hg-h9qr (dev only).
+
+**Revvel action (2026-12-10):** the double-run fix hits exactly the "one approval, one effect" property a deliver:* gate depends on. **New pin: ==0.13.1** for any trial (was ==0.8.2 / start-at 0.11.0). Read the 0.9.0 SCRAPI no-downgrade note before moving an old state dir.
+
+**Honesty (2026-12-10):** CAN-PARTIAL. Verified 2026-12-10 (America/Denver): GitHub releases API bodies v0.12.0, v0.13.0, v0.13.1 (opening + keyword lines); npm registry `@verax-ai/body` latest 0.13.1. Advisory pages not opened. Not run.

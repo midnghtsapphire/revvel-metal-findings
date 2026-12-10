@@ -30,7 +30,7 @@
   "revvel_hit": "Self-hosted coder path only: `VLLM_BATCH_INVARIANT=1 vllm serve …` + fixed `seed` aims to make the same wr:code request produce the same tokens regardless of batch size/order, so a chronicle/agentape replay can be re-run live and diffed instead of trusting the cassette alone. Released for NVIDIA SM>=8.0, AMD Instinct (gfx90a/942/950) and Intel XPU since vLLM 0.32.0; 0.33.0 (2026-11-02, CUDA 13.0 builds only) extends it to W4A16/W8A16 compressed-tensors, GateLinear routers and online FP8 MoE. Qualify it on your model and attention backend first: Vosti found Gemma3-4B mismatches, and bitexact-llm's author reports BI with the default FlashAttention backend still differing alone-vs-batched (use TRITON_ATTN for the comparison). OpenRouter path unaffected",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-10-13",
-  "updated": "2026-11-03"
+  "updated": "2026-12-10"
 }
 ```
 
@@ -87,3 +87,10 @@ Field note: **bitexact-llm**'s README (commit `29e5cb56d9`, 2026-10-30 18:44 MDT
 **Revvel hit (2026-12-04):** self-hosted only, unchanged pin target `vllm==0.34.0`. A BI replay is valid only on the same GPU model, same compile-cache state and concurrency 1; record all three beside the model SHA in the replay record, and keep the vosti 4-axis check. See greedy-eval-noise.
 
 **Honesty (2026-12-04):** CAN-PARTIAL. Verified 2026-12-04 (America/Denver): issues API for #58899 (open, title read); PyPI JSON (vllm 0.34.0 latest); arXiv 2612.01085 abs + HTML. Not run (no GPU).
+
+
+**Update 2026-12-10 -- vLLM v0.35.0.** Released 2026-12-08 (GitHub release). Notes of interest: 24 security PRs, including int32 -> int64 pointer widening in CUDA kernels to stop **cross-user data disclosure** when `num_tokens * stride` overflows 2^32 (#53131) and a `--root-path` auth-middleware bypass fix (#52794); breaking: the **`lm-format-enforcer` structured-outputs backend is removed** (#69564). The release notes have no batch-invariance line. Issue #58899 (restart non-invariance) is still open (updated 2026-12-08).
+
+**Revvel hit (2026-12-10):** self-hosted only. Move the pin target to **`vllm==0.35.0`** for the security fixes; a structured-output config that names `lm-format-enforcer` must switch to xgrammar or llguidance. Batch-invariant replay rules from 12-04 (same GPU model, compile cache, concurrency 1) unchanged. Rerun one BI replay on 0.35.0 before trusting old hashes.
+
+**Honesty (2026-12-10):** Verified 2026-12-10 (America/Denver): GitHub releases API v0.35.0 body (keyword lines read, not the full changelog); issues API #58899 (open). PyPI JSON too large to read through the fetch tool. Not run.

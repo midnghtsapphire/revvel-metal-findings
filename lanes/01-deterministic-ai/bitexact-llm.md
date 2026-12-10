@@ -18,7 +18,7 @@
   "revvel_hit": "Reference for the step after batch invariance: integer (fixed-point) inference gives the same int64 logits and sampled tokens across GPUs, CPUs and batch/KV schedules, so a replay record could carry a logits hash that any machine can re-check. One small model (Llama-3.2-1B), research prototype; borrow the record/compare report shape, do not adopt as the coder engine.",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-10-26",
-  "updated": "2026-11-02"
+  "updated": "2026-12-10"
 }
 ```
 
@@ -46,3 +46,10 @@ How it works (README): every tensor on the forward and sampling path is an integ
 **Revvel hit (2026-11-02):** the gap to stock vLLM narrowed (about 0.54x at batch 32 by the author's table, faster than vLLM BI there), but it is still a 1B research prototype; borrow the record/compare report shape only. Still watching.
 
 **Honesty (2026-11-02):** CAN-PARTIAL. Verified 2026-11-02 (America/Denver): commits API on `main` since 2026-10-28, README at `29e5cb56d9` read, releases API unchanged. Numbers are the author's own on H800; not reproduced.
+
+
+**Update 2026-12-10 -- paper and wider scope.** arXiv **2612.14014** (submitted 2026-12-08) "BitExact LLM: Cross-Hardware Bit-Identical BF16 Inference with Cryptographic Execution Receipts" links this repo. Unmodified BF16 weights split bit-for-bit into three int8 limbs plus a sparse residual; fixed-point/integer linear layers and nonlinearities; deterministic integer Gumbel-max sampling. Each generation emits a float-free `bitexact.receipt.v1` (~2.5-3.7 KB; optional Ed25519 over an RFC 6962 SHA-256 Merkle root of per-token int64 logit digests), `bitexact.trace.v1` layer commitments for bisection, and a hash-chained SQLite WORM ledger. Claimed: 0-bit logit/token divergence across H100 Triton, H100 cuBLAS and x86_64 CPU on seven checkpoints (Llama-3.2-1B, Llama-3.1-8B, Qwen2.5-1.5B/7B, Qwen3-1.7B/4B/8B). Cost: **2.57-7.14 tok/s eager decode on H100**. Repo description now lists H100, H800, L20, x86 CPU and Apple Silicon; last push 2026-12-09; still only the `v0.1.0-repro-preview` release (plus tag `archive/research-experiments-202612`).
+
+**Revvel hit (2026-12-10):** unchanged -- far too slow for the coder, but the receipt format (Merkle root over per-token logit digests) is the cleanest shape yet for a replay record's "same output" field. Compare with certunda and samepath.
+
+**Honesty (2026-12-10):** CAN-PARTIAL. Verified 2026-12-10 (America/Denver): arXiv API abstract + HTML (repo link), GitHub repo API (licence Apache-2.0, description, push date), releases + tags. Not run.

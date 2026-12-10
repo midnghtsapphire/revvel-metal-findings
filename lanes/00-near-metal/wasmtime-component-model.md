@@ -31,7 +31,7 @@
   "revvel_hit": "engines/CONTRACT.md + a WIT world next to schemas/state.schema.json",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-08-22",
-  "updated": "2026-10-30"
+  "updated": "2026-12-10"
 }
 ```
 
@@ -74,3 +74,12 @@ Extism is the easier PDK path (Go/JS/C). Several 2026 migrations (e.g. unicity-a
 **Revvel hit (2026-11-26):** wassette (still v0.8.1) and ACT (`act-cli` still 0.14.6) have not shipped on the new floor; wassette trial stays on hold.
 
 **Honesty (2026-11-26):** Verified 2026-11-26 (America/Denver) via GitHub releases API (v51.0.0, v50.0.3, v36.0.23 bodies), repo security-advisories API (GHSA-f2pq-268w-886c: severity, ranges, description) and crates.io API. Not run on the box.
+
+
+**Update 2026-12-10 -- 17-advisory batch, new floor.** Wasmtime shipped **v51.0.1, v50.0.4, v48.0.11 and v36.0.24** on 2026-12-04 (v52.0.0-rc.1 the same day). The 51.0.1 Fixed list carries 17 advisories, including memory corruption when a non-exported module from a component is instantiated (GHSA-m52w-cccm-qw7c), a guest segfaulting the host via call hooks (GHSA-ww46-ggg6-p7m4, GHSA-3w86-2w25-m799), missing Spectre guards on `memory.copy` / `memory.fill` (GHSA-2w65-gj86-pqc2), Cranelift jump-offset and spillslot-offset overflows (GHSA-wpp4-fx5c-2pjv, GHSA-grwg-pjfq-cww7), fuel amplification via LICM (GHSA-pv4f-cfmc-gph7), zero-sized lists consuming no hostcall fuel (GHSA-fc7q-w4mv-833p) and wasi-http p2/p3 body and header issues. 50.0.4 adds three async/component-model panics not listed for 51.0.1 (GHSA-5gh2-8r5m-vwxm, GHSA-f3r3-8j58-f227, GHSA-2r66-xccj-ch65).
+
+**New floor: >= 51.0.1, or >= 50.0.4 / 48.0.11 / 36.0.24.** (A 49.x patch was not checked.) Fuel and stack-limit fixes matter if a trial uses fuel as a deterministic step budget.
+
+**Revvel hit (2026-12-10):** any WIT/component trial pins wasmtime >= 51.0.1; wassette (still v0.8.1) has not shipped on it, so that trial stays on hold.
+
+**Honesty (2026-12-10):** Verified 2026-12-10 (America/Denver) via GitHub releases API (v51.0.1, v50.0.4, v36.0.24 bodies read; v48.0.11 and v52.0.0-rc.1 listed) and the repo advisories page (200). Advisory severities not read. Not run.

@@ -1,6 +1,6 @@
 # INDEX
 
-Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-12-04`.
+Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-12-10`.
 
 | rank | id | lane | status | why |
 | ---: | --- | --- | --- | --- |
@@ -160,5 +160,13 @@ Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-12-04`.
 | 153 | veilprbench | 05-trials-papers | watching | 16 LLM review workflows blocked only 25.0% (best 55.2%) of PRs that fix the issue but add a vulnerability. A reviewer subagent is not a security gate; keep deliver:* security deterministic (arXiv 2612.05271; MIT, untagged). |
 | 154 | greedy-eval-noise | 01-deterministic-ai | watching | Temperature 0 is not replay: same-server rerun matched 32% byte-for-byte; GPU change flipped 3.8-5.0%; BI mode fixed three GPUs but GB300 still varied with compile cache; concurrency 1 / offline engine reproduced every text. Pin GPU + cache + concurrency for self-hosted wr:code replay (arXiv 2612.01085). |
 | 155 | perdura | 03-agent-runtimes | watching | CodeAct harness whose runtime, not the transcript, keeps task state: same score at 11-38% less cost and resumes after a kill; per-job receipts. Pattern for keeping wr:code state in state.schema.json/labels (arXiv 2612.05288; Apache-2.0, v0.1.0). |
-| 156 | linebreak-gate | 04-spec-to-code | dropped | DROPPED 2026-10-12: repo 404, all PyPI releases yanked, now licensed product. Use spec-guard. |
-| 157 | dispinv | 01-deterministic-ai | dropped | DROPPED 2026-11-02: repo C-C-Hao/dispinv 404 (page + API), PyPI 404; pattern kept under bi-acceptance-gates / vllm-batch-invariance. |
+| 156 | owner-rules-in-context | 05-trials-papers | watching | AGENTS.md rules were broken in 38% of runs, the same rule restated just before the task in <2%, after compaction 49-84%. Restate owner rules in the wr:code task message; enforce the important ones outside the model (arXiv 2612.09551). |
+| 157 | escrow-clean-state | 04-spec-to-code | watching | Hold side-effecting calls after an untrusted read; release only if the pre-untrusted state names the same targets. 0 attacker targets run, 15-19% fewer user prompts. Derive deliver:* targets from the spec-approved WR alone (arXiv 2612.15274, no code). |
+| 158 | kvbytepack | 03-agent-runtimes | watching | Finds the byte where agent prompts diverge (timestamps/UUIDs at byte zero, key order, missing cache_control); fixes lifted prompt-cache hits from 0-66% to 76-87%. Keep wr:code prompt prefixes byte-stable (arXiv 2612.14019; Apache-2.0, tag v0.5.0). |
+| 159 | handoff-identity | 05-trials-papers | watching | 12 Claude Code handoff cases: duplicate names, replies that omit where a command ran, Auto teammate writing without approval. Handoffs carry sender id, repo/branch/commit and executed-vs-predicted (arXiv 2612.13980, no code). |
+| 160 | certunda | 01-deterministic-ai | watching | Correctly rounded inference: any compliant engine gives the same bits (Llama-3.1-8B H100 = MI300X); standalone verifier checks per-position digests. Replay-record shape that names no engine (arXiv 2612.12468; verifier Apache-2.0 v0.4.0). |
+| 161 | samepath | 01-deterministic-ai | watching | Bit-identical BF16 serving across NVIDIA generations and NVIDIA+AMD at 55-81% throughput (SGLang fork). Removes the same-GPU condition for self-hosted replay once code lands (arXiv 2612.11575; Apache-2.0, code pending). |
+| 162 | tmerge | 03-agent-runtimes | watching | Concurrent agents with serial results: merge replays cheap tool calls and reuses model replies whose input is unchanged; 32% faster than serial. Pattern only (arXiv 2612.14219; Apache-2.0, untagged). |
+| 163 | git-signoff | 04-spec-to-code | watching | Agent interviews the human on the diff before merge; tamper-evident attestation in git history. Optional aid on PRs Audrey merges (arXiv 2612.13894; MIT, v0.5.0). |
+| 164 | linebreak-gate | 04-spec-to-code | dropped | DROPPED 2026-10-12: repo 404, all PyPI releases yanked, now licensed product. Use spec-guard. |
+| 165 | dispinv | 01-deterministic-ai | dropped | DROPPED 2026-11-02: repo C-C-Hao/dispinv 404 (page + API), PyPI 404; pattern kept under bi-acceptance-gates / vllm-batch-invariance. |

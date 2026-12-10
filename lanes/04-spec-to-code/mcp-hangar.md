@@ -45,7 +45,7 @@
   "revvel_hit": "Runtime twin of agentgate's lock: tool-schema digest pinning fails the coder's call closed when an upstream rewrites a tool description; `mcp-hangar pin --check` exits 1 in CI; pinned tools are served with only pinned fields. 2.34.2 fixes several silent pin bypasses; 2.34.4 binds a discovery approval to the definition's full SHA-256 digest (409 on change); 2.34.5 makes a refused/failed approval answer approved:false and keep the change pending; 2.34.8 fixes a cross-tenant group leak; 2.34.9 makes `decide()` the only access-decision path and puts `GET /api/system` behind `mcp_servers:read`; 2.34.10 stops a config reload from dropping REST/discovery-registered servers and their policies. If trialled, pin ==2.34.10 (2.35.0 only if you want durable multi-replica groups; it adds stored state the gateway must read to start); never below 2.34.2; 2.34.6 is not on PyPI. Watching because it is a full fleet enforcement plane (Python, RBAC/OIDC, SIEM) and mcp-gate already holds the proxy slot.",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-10-12",
-  "updated": "2026-11-10"
+  "updated": "2026-12-10"
 }
 ```
 
@@ -171,3 +171,6 @@
 **Revvel action (2026-11-26):** move the approvals pin to **==2.40.2** (2.40.0 closes the cancelled-then-approved hole on stdio and HTTP, the same approved-call = dispatched-call rule). Never below 2.34.2.
 
 **Honesty (2026-11-26):** CAN-PARTIAL. Verified 2026-11-26 (America/Denver): GitHub releases API (three bodies read), PyPI JSON upload times. Not run.
+
+
+**Update 2026-12-10 -- v2.41.0** (GitHub release 2026-12-07; PyPI 2.41.0). Notes of interest: a tool-access policy stored over REST no longer governs a later server declared in the file under the same id (rows were keyed by scope and id only, so startup/reload replay could apply an earlier server's policy); `mcp-hangar pin` / `init` now screen a tool description for agent-directed imperatives or out-of-scope URLs/paths when first pinning; the front door relays SEP-2322 `InputRequiredResult`. If a trial is running, move to 2.41.0 (policy-identity fix). Verified via GitHub releases API body and PyPI JSON on 2026-12-10; not run.
