@@ -7,6 +7,7 @@
   "lane": "04-spec-to-code",
   "status": "active",
   "urls": [
+    "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.78.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.77.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.76.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.75.0",
@@ -24,7 +25,7 @@
   "revvel_hit": "deliver:* — Node/TS settle gate: declared acceptance criteria are re-derived from real evidence (task state, test results, diffs) and `cadence settle run --auto` exits 1 instead of accepting the agent's self-report of done; same engine over CLI, Claude Code/Codex hooks, and `cadence mcp serve`",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-10-06",
-  "updated": "2026-12-03"
+  "updated": "2026-12-11"
 }
 ```
 
@@ -49,3 +50,7 @@ For revvel: if trialled at deliver:*, set `verification.fallback: "refuse"` so a
 **Update 2026-12-03:** **v1.77.0** (GitHub release 2026-12-02 15:39 MST; npm `@thomas-powers-jr/cadence-core` 1.77.0 15:41 MST, published with provenance). Minor changes: (1) **boundary-scan bypasses are recorded** -- `--allow-boundary-scan-failure` or `--force` past an unsealed `boundary-scan` refusal now emits an error-severity `boundary-scan-bypassed` anomaly and a `gateBypasses` entry naming the files or the uncomputable merge-base, and such a settle **can no longer grade `strong`** (capped at `mixed`); (2) **bounded ACs** -- `cadence draft check` warns `UNBOUNDED_AC_THEN` when an AC's Then-text uses `any` / `every` / `each` / `same` / `unchanged` without named examples or a `Not covered:` line (warning only; `draft approve` still approves); (3) **skill-audit scoped to the slice** -- a required skill counts only if invoked at or after the active draft opened (behaviour change: re-invoke required skills after upgrading); (4) skill-audit names unobserved host hooks (`hooksObserved: false`, `cadence doctor` `host-hooks-liveness`). Patches: AC clause parsing skips the heading; boundary-scan names its diff base and refuses with a `git fetch --unshallow origin` hint in shallow clones; MCP tool results keep stderr notices as a second text item.
 
 For revvel: the bounded-AC rule is a cheap spec-approved lint (an AC that says "every" or "unchanged" without examples is not checkable), and the boundary-scan change is the same "a bypass is never done" rule the gate already follows. Note the shallow-clone refusal if trialled on `actions/checkout` defaults (fetch-depth 1). No security advisory. **Floor stays >= 1.72.0**; a fresh trial starts at **1.77.0**. Verified 2026-12-03 (America/Denver) via GitHub releases API (latest v1.77.0) and body, release page v1.77.0 (200), npm registry JSON (latest 1.77.0).
+
+**Update 2026-12-11 -- v1.78.0** (released 2026-12-11; 1.77.1 on 2026-12-05 was a patch, floor unchanged). Minor: `cadence settle run` now records a session reset (`startup`, `clear` or `compact`) that happened while the checkpoint Stop gate was armed as a **gate bypass** (`checkpoint-stop` / `session-reset`, severity error), so that slice's assurance is capped at `mixed`; new `checkpoint-reset-while-armed` anomaly; the Stop gate re-checks an unchanged invalid handoff doc instead of passing silently. Patch: SessionStart banner names the waiting session handoff that `cadence resume` replays.
+
+For revvel: same rule as owner-rules-in-context -- a compaction or reset mid-task is a bypass, not a clean finish; the wr:code handoff should be re-read after any reset. No security advisory. **Floor stays >= 1.72.0**; a fresh trial starts at **1.78.0**. Verified 2026-12-11 (America/Denver) via GitHub releases (connector, latest v1.78.0) and body, npm registry (latest 1.78.0, published 2026-12-11).
