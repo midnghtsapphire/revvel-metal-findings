@@ -1,8 +1,8 @@
 {
   "repo": "midnghtsapphire/revvel-metal-findings",
   "target": "midnghtsapphire/revvel-standards",
-  "updated": "2026-12-10",
-  "scrape": "2026-12-10",
+  "updated": "2026-12-11",
+  "scrape": "2026-12-11",
   "findings": [
     {
       "id": "issue-15507-closed-as-essay",
@@ -998,6 +998,30 @@
       "id": "handoff-identity",
       "path": "lanes/05-trials-papers/handoff-identity.md",
       "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "stackevolve",
+      "path": "lanes/05-trials-papers/stackevolve.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "mcp-malicious-packages",
+      "path": "lanes/05-trials-papers/mcp-malicious-packages.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "alloy-hab",
+      "path": "lanes/00-near-metal/alloy-hab.md",
+      "lane": "00-near-metal",
+      "status": "watching"
+    },
+    {
+      "id": "verified-coding-nano-vllm",
+      "path": "lanes/02-formal-replay/verified-coding-nano-vllm.md",
+      "lane": "02-formal-replay",
       "status": "watching"
     }
   ]
