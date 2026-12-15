@@ -1,8 +1,8 @@
 {
   "repo": "midnghtsapphire/revvel-metal-findings",
   "target": "midnghtsapphire/revvel-standards",
-  "updated": "2026-12-14",
-  "scrape": "2026-12-14",
+  "updated": "2026-12-15",
+  "scrape": "2026-12-15",
   "findings": [
     {
       "id": "issue-15507-closed-as-essay",
@@ -1063,6 +1063,48 @@
     {
       "id": "premature-completion",
       "path": "lanes/05-trials-papers/premature-completion.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "hollow-ai-tests",
+      "path": "lanes/05-trials-papers/hollow-ai-tests.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "checker-approval-gap",
+      "path": "lanes/05-trials-papers/checker-approval-gap.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "aeif-guard-integrity",
+      "path": "lanes/04-spec-to-code/aeif-guard-integrity.md",
+      "lane": "04-spec-to-code",
+      "status": "watching"
+    },
+    {
+      "id": "vharness",
+      "path": "lanes/03-agent-runtimes/vharness.md",
+      "lane": "03-agent-runtimes",
+      "status": "watching"
+    },
+    {
+      "id": "tap-lean-sop",
+      "path": "lanes/02-formal-replay/tap-lean-sop.md",
+      "lane": "02-formal-replay",
+      "status": "watching"
+    },
+    {
+      "id": "vic-htn",
+      "path": "lanes/04-spec-to-code/vic-htn.md",
+      "lane": "04-spec-to-code",
+      "status": "watching"
+    },
+    {
+      "id": "sater-requirements-oracle",
+      "path": "lanes/05-trials-papers/sater-requirements-oracle.md",
       "lane": "05-trials-papers",
       "status": "watching"
     }
