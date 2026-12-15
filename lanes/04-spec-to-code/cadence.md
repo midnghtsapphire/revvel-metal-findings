@@ -7,6 +7,7 @@
   "lane": "04-spec-to-code",
   "status": "active",
   "urls": [
+    "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.81.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.78.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.77.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.76.0",
@@ -25,7 +26,7 @@
   "revvel_hit": "deliver:* — Node/TS settle gate: declared acceptance criteria are re-derived from real evidence (task state, test results, diffs) and `cadence settle run --auto` exits 1 instead of accepting the agent's self-report of done; same engine over CLI, Claude Code/Codex hooks, and `cadence mcp serve`",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-10-06",
-  "updated": "2026-12-11"
+  "updated": "2026-12-15"
 }
 ```
 
@@ -58,3 +59,7 @@ For revvel: same rule as owner-rules-in-context -- a compaction or reset mid-tas
 **Update 2026-12-14 -- v1.79.0 / v1.80.0 / v1.80.1** (released 2026-12-12, 2026-12-12, 2026-12-14). 1.79.0: checkpoint package published as `@thomas-powers-jr/cadence-checkpoint` (opt-in; `cadence doctor` gains `checkpoint-hooks`). 1.80.0: `verification.gateChangingPaths` -- a draft touching gate-changing paths at quick-fix/standard tier warns (`GATE_CHANGE_TIER`), and settling such a phase without real code-review/deep-verify records a warn bypass (`gate-change-unreviewed`); `--json` on mutating loop commands. **1.80.1 (patch, false-pass fix):** a local branch literally named `origin/<integrationRef>` (e.g. `origin/main`) stood in for the remote-tracking ref, so the boundary-scan merge-base was HEAD, the scan came back empty and the gate passed; now uses `refs/remotes/origin/<ref>`. Hooks also work from a project subdirectory.
 
 For revvel: any gate that diffs against `origin/main` should name `refs/remotes/origin/main` explicitly (same bug class applies to our own scripts), and gate-changing paths (workflows, schemas, CODEOWNERS) deserve a higher review tier. No advisory published. **Floor stays >= 1.72.0** (>= 1.80.1 if boundary-scan is relied on); a fresh trial starts at **1.80.1**. Verified 2026-12-14 (America/Denver) via GitHub releases (connector, latest v1.80.1) and release bodies.
+
+**2026-12-15 update -- v1.81.0 (minor, 2026-12-15 04:12 UTC = 2026-12-14 21:12 MST):** the DRAFT parser now reads bare comma-separated paths on a task's `- files:` line (`- files: src/a.ts, src/b.ts`); before, it kept only backticked paths and **silently declared no files**, so boundary checks never applied to those tasks. Unreadable text goes to `Task.filesDropped` and `cadence draft check` warns `FILES_NOT_PARSED` (exit 0). A DRAFT already in BUILD with bare paths now gets boundary checks (and `STOP_CONDITION_MISSING` if no `stop:`), so expect new findings on upgrade. npm published with provenance.
+
+For revvel: same bug class as our own spec packets -- a file list the parser cannot read must fail or warn loudly, never mean "no files". **Floor stays >= 1.72.0** (>= 1.81.0 if boundary checks on DRAFT task files are relied on); a fresh trial starts at **1.81.0**. Verified 2026-12-15 (America/Denver) via GitHub connector (listReleases latest v1.81.0; release body read).
