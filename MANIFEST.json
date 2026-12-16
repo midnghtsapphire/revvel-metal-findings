@@ -1,8 +1,8 @@
 {
   "repo": "midnghtsapphire/revvel-metal-findings",
   "target": "midnghtsapphire/revvel-standards",
-  "updated": "2026-12-15",
-  "scrape": "2026-12-15",
+  "updated": "2026-12-16",
+  "scrape": "2026-12-16",
   "findings": [
     {
       "id": "issue-15507-closed-as-essay",
@@ -1106,6 +1106,54 @@
       "id": "sater-requirements-oracle",
       "path": "lanes/05-trials-papers/sater-requirements-oracle.md",
       "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "nlip-depsguard",
+      "path": "lanes/03-agent-runtimes/nlip-depsguard.md",
+      "lane": "03-agent-runtimes",
+      "status": "active"
+    },
+    {
+      "id": "lcm-x-occurrence-contract",
+      "path": "lanes/03-agent-runtimes/lcm-x-occurrence-contract.md",
+      "lane": "03-agent-runtimes",
+      "status": "watching"
+    },
+    {
+      "id": "stillbound",
+      "path": "lanes/03-agent-runtimes/stillbound.md",
+      "lane": "03-agent-runtimes",
+      "status": "watching"
+    },
+    {
+      "id": "aid-guard",
+      "path": "lanes/03-agent-runtimes/aid-guard.md",
+      "lane": "03-agent-runtimes",
+      "status": "watching"
+    },
+    {
+      "id": "ccf-smart-casual",
+      "path": "lanes/02-formal-replay/ccf-smart-casual.md",
+      "lane": "02-formal-replay",
+      "status": "watching"
+    },
+    {
+      "id": "invert-solver-control",
+      "path": "lanes/05-trials-papers/invert-solver-control.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "review-actionability-gate",
+      "path": "lanes/05-trials-papers/review-actionability-gate.md",
+      "lane": "05-trials-papers",
+      "status": "watching"
+    },
+    {
+      "id": "veritile",
+      "path": "lanes/00-near-metal/veritile.md",
+      "lane": "00-near-metal",
       "status": "watching"
     }
   ]

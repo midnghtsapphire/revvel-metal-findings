@@ -7,6 +7,7 @@
   "lane": "04-spec-to-code",
   "status": "active",
   "urls": [
+    "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.81.1",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.81.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.78.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.77.0",
@@ -26,7 +27,7 @@
   "revvel_hit": "deliver:* — Node/TS settle gate: declared acceptance criteria are re-derived from real evidence (task state, test results, diffs) and `cadence settle run --auto` exits 1 instead of accepting the agent's self-report of done; same engine over CLI, Claude Code/Codex hooks, and `cadence mcp serve`",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-10-06",
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }
 ```
 
@@ -63,3 +64,5 @@ For revvel: any gate that diffs against `origin/main` should name `refs/remotes/
 **2026-12-15 update -- v1.81.0 (minor, 2026-12-15 04:12 UTC = 2026-12-14 21:12 MST):** the DRAFT parser now reads bare comma-separated paths on a task's `- files:` line (`- files: src/a.ts, src/b.ts`); before, it kept only backticked paths and **silently declared no files**, so boundary checks never applied to those tasks. Unreadable text goes to `Task.filesDropped` and `cadence draft check` warns `FILES_NOT_PARSED` (exit 0). A DRAFT already in BUILD with bare paths now gets boundary checks (and `STOP_CONDITION_MISSING` if no `stop:`), so expect new findings on upgrade. npm published with provenance.
 
 For revvel: same bug class as our own spec packets -- a file list the parser cannot read must fail or warn loudly, never mean "no files". **Floor stays >= 1.72.0** (>= 1.81.0 if boundary checks on DRAFT task files are relied on); a fresh trial starts at **1.81.0**. Verified 2026-12-15 (America/Denver) via GitHub connector (listReleases latest v1.81.0; release body read).
+
+**Update 2026-12-16 -- v1.81.1** (published 2026-12-15 16:49 MST): `cadence handoff` no longer truncates a branch name at its first dot (`release/v1.69.1` was written as `release/v1` in a SESSION doc's `git_branch:` and State block); new pure `parseStatusBranch` cuts only at the `...` upstream suffix. npm published with provenance. For revvel: any handoff that parses `git status --short --branch` must not split on `.` -- check our own handoff scripts for the same regex. Fresh trial starts at **1.81.1**; floor unchanged. Verified 2026-12-16 via GitHub connector (getLatestRelease v1.81.1; release body read).

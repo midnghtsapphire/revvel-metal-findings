@@ -1,6 +1,6 @@
 # INDEX
 
-Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-12-15`.
+Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-12-16`.
 
 | rank | id | lane | status | why |
 | ---: | --- | --- | --- | --- |
@@ -186,5 +186,13 @@ Ranked by bang-for-buck on `revvel-standards` as of scrape `2026-12-15`.
 | 179 | tap-lean-sop | 02-formal-replay | watching | Owner SOPs as a Lean contract; proved guard plugin checks every tool call: 100% constraint satisfaction on 680 tasks, compliant completion 56% -> 80-85% (arXiv 2612.19882; repo 404). |
 | 180 | vic-htn | 04-spec-to-code | watching | LLM parses to a typed intent; deterministic envelope fills/grounds/abstains: +9.6-35.1 pts correctness, 0/396 infeasible run. Same shape for WR -> wr:code packet (arXiv 2612.21640; repo README only). |
 | 181 | sater-requirements-oracle | 05-trials-papers | watching | Acceptance tests derived from requirements, not the implementation under test; freeze deliver:* checks from the spec-approved WR before code (arXiv 2612.22161, SANER 2027, no code). |
-| 182 | linebreak-gate | 04-spec-to-code | dropped | DROPPED 2026-10-12: repo 404, all PyPI releases yanked, now licensed product. Use spec-guard. |
-| 183 | dispinv | 01-deterministic-ai | dropped | DROPPED 2026-11-02: repo C-C-Hao/dispinv 404 (page + API), PyPI 404; pattern kept under bi-acceptance-gates / vllm-batch-invariance. |
+| 182 | nlip-depsguard | 03-agent-runtimes | active | LLM-free allow/warn/block guard before every agent package install, whole dep tree; 100% recall on risky installs vs 9-12.5% for Claude Code auto mode (arXiv 2612.23238; MIT code). |
+| 183 | lcm-x-occurrence-contract | 03-agent-runtimes | watching | 'Lossless' as a per-occurrence contract + store-vs-transcript replay audit; replay must add no rows. Fits append-only handoff logs (arXiv 2612.25039; MIT repo). |
+| 184 | stillbound | 03-agent-runtimes | watching | Gateway projects fields/ops per tool and checks lasting obligations (never-delete) against pending requests; 0/18 leaks with projection (arXiv 2612.23645, no code). |
+| 185 | aid-guard | 03-agent-runtimes | watching | One approval reserves one use of the exact request; timeout keeps it reserved; idempotent retry rules for PR/label effects (arXiv 2608.21159 v2, no code). |
+| 186 | ccf-smart-casual | 02-formal-replay | watching | Lean specs + agent-drafted machine-checked proofs + trace validation of production code in CI, at CCF scale (arXiv 2612.24719). |
+| 187 | invert-solver-control | 05-trials-papers | watching | Inverting control (agent states beliefs, exact solver executes) +16 pts, 5x 3-run reliability; advisory solver gave nothing (arXiv 2612.23805, no code). |
+| 188 | review-actionability-gate | 05-trials-papers | watching | Only 33-52% of agent review comments are acted on; an actionability gate filters the rest (arXiv 2612.24188, ICSE 2027, no code). |
+| 189 | veritile | 00-near-metal | watching | Triton in Lean: kernels proved against spec/reference with agent-written proofs. Near-metal reference, low current fit (arXiv 2612.23724, no code). |
+| 190 | linebreak-gate | 04-spec-to-code | dropped | DROPPED 2026-10-12: repo 404, all PyPI releases yanked, now licensed product. Use spec-guard. |
+| 191 | dispinv | 01-deterministic-ai | dropped | DROPPED 2026-11-02: repo C-C-Hao/dispinv 404 (page + API), PyPI 404; pattern kept under bi-acceptance-gates / vllm-batch-invariance. |
