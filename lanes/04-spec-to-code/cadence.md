@@ -7,6 +7,7 @@
   "lane": "04-spec-to-code",
   "status": "active",
   "urls": [
+    "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.82.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.81.1",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.81.0",
     "https://github.com/thomas-powers-jr/cadence/releases/tag/v1.78.0",
@@ -27,7 +28,7 @@
   "revvel_hit": "deliver:* — Node/TS settle gate: declared acceptance criteria are re-derived from real evidence (task state, test results, diffs) and `cadence settle run --auto` exits 1 instead of accepting the agent's self-report of done; same engine over CLI, Claude Code/Codex hooks, and `cadence mcp serve`",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-10-06",
-  "updated": "2026-12-16"
+  "updated": "2026-12-17"
 }
 ```
 
@@ -66,3 +67,7 @@ For revvel: any gate that diffs against `origin/main` should name `refs/remotes/
 For revvel: same bug class as our own spec packets -- a file list the parser cannot read must fail or warn loudly, never mean "no files". **Floor stays >= 1.72.0** (>= 1.81.0 if boundary checks on DRAFT task files are relied on); a fresh trial starts at **1.81.0**. Verified 2026-12-15 (America/Denver) via GitHub connector (listReleases latest v1.81.0; release body read).
 
 **Update 2026-12-16 -- v1.81.1** (published 2026-12-15 16:49 MST): `cadence handoff` no longer truncates a branch name at its first dot (`release/v1.69.1` was written as `release/v1` in a SESSION doc's `git_branch:` and State block); new pure `parseStatusBranch` cuts only at the `...` upstream suffix. npm published with provenance. For revvel: any handoff that parses `git status --short --branch` must not split on `.` -- check our own handoff scripts for the same regex. Fresh trial starts at **1.81.1**; floor unchanged. Verified 2026-12-16 via GitHub connector (getLatestRelease v1.81.1; release body read).
+
+**Update 2026-12-17 -- v1.82.0** (published 2026-12-16 14:56 MST): `@anthropic-ai/sdk` moves ^0.116.0 -> ^1.22.0 for the `anthropic` review provider and `cadence activate`'s key check. Requests now send `anthropic-version: 2026-10-21` (that API version rejects `temperature`, `top_p`, `top_k`; the provider sends none), the key goes as `Authorization: Bearer` instead of `X-Api-Key` (a gateway behind `ANTHROPIC_BASE_URL` must accept `Authorization`), API errors may carry code/request id, and `cadence-core` now pulls `@opentelemetry/api` (spans only if the host registers a tracer). The SDK's own licence moved MIT -> Apache-2.0; Cadence stays MIT. npm published with provenance.
+
+For revvel: the AI verifier cannot pin sampling temperature under the new API version, which confirms only deterministic gates should block. Any proxy in front of review calls must pass `Authorization`. No security fix; **floor unchanged**; a fresh trial starts at **1.82.0**. Verified 2026-12-17 via GitHub connector (getLatestRelease v1.82.0; release body read).
