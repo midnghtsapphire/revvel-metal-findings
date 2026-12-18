@@ -7,6 +7,10 @@
   "lane": "00-near-metal",
   "status": "active",
   "urls": [
+    "https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.2",
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2fwf-9c8x-wc25",
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p",
+    "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gcf4-4grr-pjg8",
     "https://github.com/bytecodealliance/wasmtime/releases/tag/v50.0.3",
     "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f2pq-268w-886c",
     "https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.0",
@@ -31,7 +35,7 @@
   "revvel_hit": "engines/CONTRACT.md + a WIT world next to schemas/state.schema.json",
   "honesty": "CAN-PARTIAL",
   "acquired": "2026-08-22",
-  "updated": "2026-12-10"
+  "updated": "2026-12-18"
 }
 ```
 
@@ -83,3 +87,5 @@ Extism is the easier PDK path (Go/JS/C). Several 2026 migrations (e.g. unicity-a
 **Revvel hit (2026-12-10):** any WIT/component trial pins wasmtime >= 51.0.1; wassette (still v0.8.1) has not shipped on it, so that trial stays on hold.
 
 **Honesty (2026-12-10):** Verified 2026-12-10 (America/Denver) via GitHub releases API (v51.0.1, v50.0.4, v36.0.24 bodies read; v48.0.11 and v52.0.0-rc.1 listed) and the repo advisories page (200). Advisory severities not read. Not run.
+
+**2026-12-18 security floor bump (v51.0.2):** Released 2026-12-17 13:56 MST. Fixes three security advisories: GC on another thread missing Wasm stack roots causing heap corruption/host panic (GHSA-2fwf-9c8x-wc25), Winch `table.copy`/`table.fill`/`table.init` desynchronizing native stack pointer so a guest can corrupt host memory (GHSA-pjcp-54pf-p75p), and nested Wasm entry on an async fiber getting a fresh stack limit so a guest can abort the host (GHSA-gcf4-4grr-pjg8). **New floor: >= 51.0.2.** Verified 2026-12-18 (America/Denver) via GitHub connector `getLatestRelease` on `bytecodealliance/wasmtime` (release body read). Not run.
